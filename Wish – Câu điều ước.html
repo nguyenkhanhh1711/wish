@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Wish – Câu điều ước</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#2b1a73;--bg2:#1c1260;--bg3:#150d4a;--ink:#fff;--soft:#c9bff0;--pk:#ff5fa8;--or:#ffb067;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.2);--ok:#35c28a;--no:#ff5b73;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b1a73}}
+:root[data-theme="dark"]{--bg1:#2b1a73}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;overflow-x:hidden;background:linear-gradient(180deg,var(--bg1),var(--bg2) 50%,var(--bg3));background-attachment:fixed}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ln{position:absolute;width:var(--w);height:calc(var(--w)*1.22);border-radius:22%/13%;background:linear-gradient(90deg,#ff7fb2,#ff69a2 45%,#ffb089);box-shadow:0 0 50px 8px rgba(255,110,170,.45),inset 0 -16px 26px rgba(255,205,130,.65),inset 0 12px 20px rgba(255,255,255,.3);opacity:.5;animation:bob 8s ease-in-out infinite}
+.ln:before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(180deg,transparent 0 13%,rgba(110,20,90,.28) 13% 15%)}
+.ln:after{content:'';position:absolute;left:50%;bottom:6%;width:22%;height:16%;margin-left:-11%;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffd36a 50%,transparent 75%);animation:fk 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-26px) rotate(2deg)}}@keyframes fk{50%{opacity:.6;transform:scale(.85)}}
+.pt{position:absolute;top:-30px;width:12px;height:16px;background:linear-gradient(135deg,#ffd0e2,#ff8fbd);border-radius:100% 0;opacity:.7;animation:fall linear infinite}@keyframes fall{to{transform:translate(80px,112vh) rotate(520deg)}}
+.sp{position:absolute;color:#fff;animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:linear-gradient(90deg,var(--pk),var(--or));z-index:30}
+#dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+#dots button{width:11px;height:11px;border-radius:50%;border:2px solid var(--pk);background:transparent;padding:0;cursor:pointer;transition:.3s}#dots button.on{background:var(--pk);transform:scale(1.5)}
+.sec{position:relative;z-index:1;min-height:100vh;scroll-snap-align:start;max-width:860px;margin:0 auto;padding:64px 36px 40px 18px;display:flex;flex-direction:column;justify-content:center}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* hero */
+.hero{position:relative}
+.top{text-align:center;font-size:11px;letter-spacing:.16em;color:var(--soft);margin-bottom:6px}
+.big{font:200 clamp(96px,30vw,240px)/.85 'Montserrat';letter-spacing:-.04em;margin:0;animation:in 1.2s both;text-shadow:0 0 40px rgba(255,255,255,.2)}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+.scr{font:700 clamp(34px,9vw,64px) 'Dancing Script',cursive;color:var(--pk);text-align:right;margin-top:-.2em;transform:rotate(-4deg);text-shadow:0 0 24px rgba(255,95,168,.6)}
+.hl{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;gap:14px}
+.hl ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.9;color:#eee9ff}
+.num{text-align:right;border-right:1px solid var(--line);padding-right:12px}.num b{display:block;font:300 54px/1 'Montserrat'}.num span{color:var(--pk);font-size:13px}
+.tm{display:flex;gap:16px;margin-top:34px}.tm div{border-left:1px solid var(--line);padding-left:12px}.tm b{display:block;font:300 44px/1 'Montserrat'}.tm span{color:var(--pk);font-size:13px}
+.pill{margin-top:26px;align-self:flex-start;padding:12px 26px;border-radius:99px;border:1.5px solid var(--pk);background:rgba(255,95,168,.15);color:#fff;font:600 13px 'Montserrat';letter-spacing:.08em;cursor:pointer;box-shadow:0 0 24px rgba(255,95,168,.4);transition:.3s}.pill:hover{transform:translateY(-3px)}
+/* content */
+h2.t{font:300 clamp(26px,6vw,40px)/1.1 'Montserrat';margin:.1em 0 .3em}h2.t b{font:700 1.05em 'Dancing Script',cursive;color:var(--pk)}
+.sub{color:var(--soft);font-size:13px;letter-spacing:.1em;margin:0 0 10px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(10,5,50,.35);line-height:1.75;font-size:15px}
+.card h3{margin:0 0 6px;font-weight:600;color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid .card{margin:0}
+.fm{background:rgba(255,95,168,.18);border:1px solid rgba(255,95,168,.4);border-radius:12px;padding:8px 12px;font-weight:600;margin:8px 0}
+.ex{color:#ffe3a8}code{background:rgba(255,255,255,.14);padding:1px 7px;border-radius:6px;font-size:.92em}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px}.tb th{background:rgba(255,95,168,.3);padding:9px;text-align:left}.tb td{padding:9px 8px;border-bottom:1px dashed var(--line);vertical-align:top;line-height:1.6}
+.stp{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.stp>b{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--or));display:grid;place-items:center;font-size:14px}
+.ru{border-left:4px solid var(--pk);padding:8px 12px;margin:10px 0;background:rgba(255,255,255,.05);border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.7}
+/* quiz */
+.prog{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pk),var(--or));transition:.5s}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-weight:600;font-size:13px;margin:8px 0}
+.tag{display:inline-block;padding:4px 14px;border-radius:99px;background:linear-gradient(90deg,var(--pk),var(--or));font-weight:600;font-size:12.5px;color:#2b1a73}
+.note{font-size:12.5px;color:var(--soft);margin:6px 0}
+.qq{font-size:18px;font-weight:500;line-height:1.6;margin:8px 0 12px}.qq b{color:var(--or)}
+.inp{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font:500 16px 'Montserrat'}.inp:focus{outline:none;border-color:var(--pk)}
+.inp.ok{border-color:var(--ok);background:rgba(53,194,138,.2);animation:pop .4s}.inp.no{border-color:var(--no);background:rgba(255,91,115,.2);animation:shk .4s}
+@keyframes pop{50%{transform:scale(1.02)}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.exp{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);animation:up .4s;line-height:1.7;font-size:14.5px}
+.exp.ok{border-left:4px solid var(--ok)}.exp.no{border-left:4px solid var(--no)}
+.btn{font:600 14px 'Montserrat';border:1.5px solid var(--line);background:var(--glass);color:#fff;padding:10px 20px;border-radius:99px;cursor:pointer;margin-top:10px;transition:.25s}.btn:hover{transform:translateY(-2px);border-color:var(--pk)}
+.btn.pri{background:linear-gradient(90deg,var(--pk),var(--or));color:#2b1a73;border-color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.done{text-align:center;padding:16px}.done .sc{font:200 64px 'Montserrat'}
+.end{text-align:center;margin-top:16px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div id="bar"></div><nav id="dots"></nav>
+
+<section class="sec hero" id="s0">
+<div class="top">CẨM NANG NGỮ PHÁP &amp; THỰC HÀNH TIẾNG ANH</div>
+<h1 class="big">Wish</h1><div class="scr">&amp; If only</div>
+<div class="hl"><ul><li>Bản chất &amp; mục đích dùng</li><li>Công thức 3 loại điều ước</li><li>Quy trình 4 bước chuyển đổi</li></ul><div class="num"><b>50</b><span>bài viết lại</span></div></div>
+<div class="tm"><div><b>3</b><span>LOẠI CÂU</span></div><div><b>4</b><span>BƯỚC LÀM BÀI</span></div></div>
+<button class="pill" onclick="jump(1)">LƯỚT XUỐNG ĐỂ HỌC ↓</button>
+</section>
+
+<section class="sec" id="s1"><div class="rv"><h2 class="t">Wish là gì &amp; <b>tại sao dùng?</b></h2>
+<div class="card"><b>Câu điều ước (Wish sentences)</b> là cấu trúc giả định diễn tả mong muốn <b>trái ngược với thực tế</b> ở hiện tại hoặc quá khứ, hay bày tỏ sự không hài lòng, phàn nàn và mong một việc nào đó thay đổi trong tương lai. Ta dùng nó để thể hiện 3 sắc thái:</div>
+<div class="grid"><div class="card"><h3>Ước cho hiện tại</h3>Thực tế hiện tại không như ý (thiếu kỹ năng, điều kiện, hoàn cảnh bất lợi).<div class="fm ex">I wish I had more free time.</div><small>Thực tế: hiện tại tôi không có nhiều thời gian rảnh.</small></div>
+<div class="card"><h3>Hối tiếc về quá khứ</h3>Việc trong quá khứ đã an bài, không thể sửa; bày tỏ sự ân hận.<div class="fm ex">I wish I had listened to you yesterday.</div><small>Thực tế: hôm qua tôi đã không nghe lời bạn.</small></div>
+<div class="card"><h3>Phàn nàn / mong thay đổi</h3>Khó chịu với thói quen xấu của người khác, tình huống kéo dài (thời tiết xấu), hoặc mong điều gì sớm thay đổi.<div class="fm ex">I wish he would stop smoking.</div><small>Thực tế: anh ấy vẫn hút thuốc và điều đó làm tôi khó chịu.</small></div></div></div></section>
+
+<section class="sec" id="s2"><div class="rv"><h2 class="t">Công thức <b>3 loại</b> điều ước</h2>
+<p class="sub">NGUYÊN TẮC VÀNG: LÙI MỘT THÌ SO VỚI THỜI ĐIỂM THỰC TẾ</p>
+<div class="card"><table class="tb"><tr><th>Loại</th><th>Cấu trúc</th><th>Dấu hiệu</th><th>Ví dụ</th></tr>
+<tr><td><b>1. Hiện tại</b><br>(trái thực tế hiện tại)</td><td>S1 + wish(es) + (that) + S2 + <b>V2/ed</b><br>To be luôn dùng <b>were</b> cho mọi ngôi; phủ định: didn’t + V / couldn’t + V</td><td>now, right now, today, at present, at the moment; câu gốc ở HTĐ / HTTD</td><td class="ex">I wish I lived near the sea.<br>She wishes she were taller.</td></tr>
+<tr><td><b>2. Quá khứ</b><br>(trái thực tế quá khứ)</td><td>S1 + wish(es) + (that) + S2 + <b>had (not) + V3/ed</b><br>(hoặc could have + V3/ed)</td><td>yesterday, last night/week, … ago; câu gốc ở QKĐ, QKTD hoặc có regret + V-ing</td><td class="ex">He wishes he hadn’t missed the bus.<br>I wish I had studied harder.</td></tr>
+<tr><td><b>3. Tương lai / Phàn nàn</b><br>(mong thay đổi)</td><td>S1 + wish(es) + (that) + S2 + <b>would / could (not) + V</b></td><td>tomorrow, next week, soon, in the future; hoặc câu phàn nàn (always, keep + V-ing, annoy, stop)</td><td class="ex">I wish it would stop raining.<br>I wish you wouldn’t shout.</td></tr></table></div></div></section>
+
+<section class="sec" id="s3"><div class="rv"><h2 class="t">Viết lại câu qua <b>4 bước</b></h2>
+<div class="card"><div class="stp"><b>1</b><div><b>Xác định mốc thời gian của câu gốc</b><br>Nhìn thì động từ và trạng từ thời gian: Hiện tại → Loại 1; Quá khứ → Loại 2; Tương lai hoặc phàn nàn hành vi → Loại 3.</div></div>
+<div class="stp"><b>2</b><div><b>Lược bỏ cụm dẫn mang nghĩa tiếc nuối</b><br>Xóa <code>I’m sorry (that)…</code>, <code>It’s a pity (that)…</code>, <code>What a pity!</code>, <code>It’s a shame (that)…</code>, <code>I regret…</code> vì “wish” đã bao hàm sắc thái tiếc nuối.</div></div>
+<div class="stp"><b>3</b><div><b>Đảo ngược khẳng định ↔ phủ định</b><br>Câu gốc khẳng định (+) → điều ước phủ định (−), và ngược lại.</div></div>
+<div class="stp"><b>4</b><div><b>Lùi thì &amp; chỉnh từ vựng</b><br>Chia động từ theo công thức đã chọn. Nếu có <code>too</code> khi đổi sang phủ định thường thành <code>so</code>; <code>some</code> ↔ <code>any</code> cho tự nhiên.</div></div></div>
+<div class="card"><h3>Ví dụ phân tích</h3>
+<div class="ru"><b>A (Hiện tại):</b> It’s a pity that I can’t swim well.<br>(1) can’t ở hiện tại → Loại 1. (2) Bỏ It’s a pity that. (3) Phủ định → khẳng định. (4) can → could.<div class="fm ex">I wish I could swim well.</div></div>
+<div class="ru"><b>B (Quá khứ):</b> Lan regrets buying that expensive dress yesterday.<br>(1) regret + V-ing + yesterday → Loại 2. (2) Bỏ regrets. (3) “đã mua” (+) → “đã không mua” (−). (4) hadn’t bought.<div class="fm ex">Lan wishes she hadn’t bought that expensive dress yesterday.</div></div>
+<div class="ru"><b>C (Phàn nàn):</b> My roommate always leaves the lights on when going out.<br>(1) always leaves → phàn nàn → Loại 3 (would). (2) Chủ ngữ khác nhau (I ≠ my roommate) nên dùng được would. (3) Phủ định, lược always.<div class="fm ex">I wish my roommate wouldn’t leave the lights on when going out.</div></div></div></div></section>
+
+<section class="sec" id="s4"><div class="rv"><h2 class="t">5 lưu ý <b>không mất điểm</b></h2>
+<div class="ru"><b>1. Quy tắc đồng chủ ngữ với would:</b> không dùng <code>S + wish + S + would + V</code> khi hai chủ ngữ giống nhau. Cùng chủ ngữ → dùng <b>could</b> hoặc lùi QKĐ. Đúng: I wish I could go tomorrow; Sai: I wish I would go tomorrow.</div>
+<div class="ru"><b>2. Không dùng would cho trạng thái cố định:</b> would chỉ cho hành động có thể thay đổi theo ý chí/sự kiện khách quan (thời tiết, máy móc). Tính chất cố định (be tall, have blue eyes, live in…) → QKĐ: I wish he were taller (không viết would be taller).</div>
+<div class="ru"><b>3. To be ở câu ước hiện tại:</b> chuẩn học thuật và mọi bài thi luôn ưu tiên <b>were</b> cho tất cả các ngôi. “Was” chỉ xuất hiện trong văn nói thân mật.</div>
+<div class="ru"><b>4. Phân biệt wish và hope:</b> wish cho điều không có thật/khó xảy ra (có lùi thì); hope cho điều có khả năng xảy ra thật, không lùi thì. Ex: I hope you will pass the exam.</div>
+<div class="ru"><b>5. Động từ wish vẫn chia thì bình thường:</b> nếu việc “ước” xảy ra trong quá khứ (Yesterday, I wished I had a car), mệnh đề sau wished giữ QKĐ (ước lúc đó) hoặc QKHT (ước việc trước đó), không lùi thêm.</div></div></section>
+
+<section class="sec" id="s5"><div class="rv"><h2 class="t">Kiến thức <b>mở rộng</b></h2>
+<div class="card"><table class="tb"><tr><th>Cấu trúc</th><th>Cách dùng &amp; ý nghĩa</th><th>Ví dụ</th></tr>
+<tr><td><b>If only + S + V</b><br>(Giá mà…)</td><td>Tương đương I wish ở cả 3 loại, sắc thái tiếc nuối mạnh hơn.</td><td class="ex">If only I knew her address!<br>If only we had arrived earlier!</td></tr>
+<tr><td><b>S + wish + to-V</b><br><b>S + wish + O + to-V</b></td><td>Trang trọng, tương đương want to do (không phải câu điều ước giả định).</td><td class="ex">I wish to speak to the manager.<br>We wish you to stay a little longer.</td></tr>
+<tr><td><b>S + wish + O + N</b><br>(Chúc ai điều gì)</td><td>Gửi lời chúc trong dịp đặc biệt, chỉ đi với cụm danh từ.</td><td class="ex">We wish you a Merry Christmas.<br>I wish you the best of luck.</td></tr>
+<tr><td><b>S1 + would rather + S2 + V2/ed / had V3</b></td><td>Mong ai đó làm gì ở hiện tại (V2/ed) hoặc đáng lẽ đã làm ở quá khứ (had V3) — cùng cơ chế lùi thì.</td><td class="ex">I’d rather you didn’t smoke here.<br>She’d rather he had told her the truth.</td></tr>
+<tr><td><b>It’s (high/about) time + S + V2/ed</b></td><td>Đã đến lúc ai đó phải làm gì (ngầm ý hiện tại chưa làm).</td><td class="ex">It’s high time we went home.</td></tr>
+<tr><td><b>Liên hệ câu điều kiện loại 2 &amp; 3</b></td><td>Mệnh đề If loại 2 (V2/ed) ↔ wish hiện tại; mệnh đề If loại 3 (had V3) ↔ wish quá khứ.</td><td class="ex">If I had money, I would buy it. ↔ I wish I had money.</td></tr></table></div></div></section>
+
+<section class="sec" id="s6"><div class="rv"><h2 class="t">50 bài tập <b>viết lại câu</b></h2>
+<p class="note">Viết lại câu tình huống thành câu điều ước theo từ gợi ý đầu câu (đã điền sẵn). Dùng <b>were</b> cho to be ở hiện tại. Hoa/thường, dấu câu và dạng rút gọn (wouldn’t = would not) đều được chấp nhận.</p>
+<div class="card" id="q"></div>
+<p class="end">✦ Hoàn thành! Chúc bạn thả đèn điều ước thật chuẩn ✦<br><button class="btn pri" onclick="jump(0)">↑ Về đầu trang</button></p></div></section>
+
+<script>
+const PT=[{n:'Phần A · Ước hiện tại',h:'S + wish + S + V2/ed (be → were; phủ định didn’t + V / couldn’t + V)',e:'Dấu hiệu: now, today, at the moment; câu gốc ở thì hiện tại.'},
+{n:'Phần B · Ước quá khứ',h:'S + wish + S + had (not) + V3/ed (hoặc could have + V3)',e:'Dấu hiệu: yesterday, last night, … ago; regret + V-ing; câu gốc ở quá khứ.'},
+{n:'Phần C · Tương lai & phàn nàn',h:'S + wish + S + would / could (not) + V',e:'Dấu hiệu: always, keep + V-ing, annoy, stop, tomorrow, soon. Hai chủ ngữ khác nhau mới dùng would.'},
+{n:'Phần D · Tổng hợp với If only / regret / what a pity',h:'If only + (cùng công thức 3 loại như wish)',e:'If only có công thức giống wish nhưng cảm xúc tiếc nuối mạnh hơn.'}];
+const R=[
+'I don’t have enough money to buy that laptop.|I wish I had enough money to buy that laptop.|Ước hiện tại: don’t have → had.',
+'She doesn’t live near her workplace.|She wishes she lived near her workplace.|Ước hiện tại: doesn’t live → lived.',
+'Nam is not tall enough to play basketball for the school team.|Nam wishes he were tall enough to play basketball for the school team.|Ước hiện tại: is not → were.',
+'I can’t speak Japanese fluently.|I wish I could speak Japanese fluently.|Ước hiện tại: can’t → could.',
+'It’s a pity that we have to work on Saturday.|We wish we didn’t have to work on Saturday.|Bỏ It’s a pity; have to → didn’t have to.',
+'Mai doesn’t know how to drive a car.|Mai wishes she knew how to drive a car.|Ước hiện tại: doesn’t know → knew.',
+'I am sorry that I am not good at drawing.|I wish I were good at drawing.|Bỏ I am sorry; am not → were.',
+'There isn’t a public library in our neighborhood.|We wish there were a public library in our neighborhood.|Ước hiện tại: there isn’t → there were.',
+'My apartment doesn’t have a balcony.|I wish my apartment had a balcony.|Ước hiện tại: doesn’t have → had.',
+'Today is Monday, not Sunday.|I wish today were Sunday.|Ước hiện tại: đảo sang điều mong muốn.',
+'The weather is very cold today.|I wish the weather weren’t so cold today.//I wish the weather weren’t very cold today.|Ước hiện tại: is → weren’t.',
+'Minh can’t join our camping trip this weekend.|Minh wishes he could join our camping trip this weekend.|Ước hiện tại/tương lai gần: can’t → could.',
+'I don’t remember her phone number.|I wish I remembered her phone number.|Ước hiện tại: don’t remember → remembered.',
+'It is raining heavily right now.|I wish it weren’t raining heavily right now.|Hiện tại tiếp diễn → quá khứ tiếp diễn giả định.',
+'What a pity! My best friend lives in another city.|I wish my best friend didn’t live in another city.|Bỏ What a pity; lives → didn’t live.',
+'I didn’t study hard for the final exam.|I wish I had studied hard for the final exam.|Ước quá khứ: didn’t study → had studied.',
+'Lan went to bed very late last night.|Lan wishes she hadn’t gone to bed so late last night.//Lan wishes she hadn’t gone to bed very late last night.|Ước quá khứ: went → hadn’t gone.',
+'We didn’t bring an umbrella yesterday.|We wish we had brought an umbrella yesterday.|Ước quá khứ: didn’t bring → had brought.',
+'He forgot to lock the back door before leaving.|He wishes he hadn’t forgotten to lock the back door before leaving.|Ước quá khứ: forgot → hadn’t forgotten.',
+'I regret spending all my savings on that phone.|I wish I hadn’t spent all my savings on that phone.|regret + V-ing → hadn’t + V3.',
+'She couldn’t attend her cousin’s wedding last month.|She wishes she could have attended her cousin’s wedding last month.//She wishes she had been able to attend her cousin’s wedding last month.|couldn’t + V (quá khứ) → could have V3 / had been able to V.',
+'Nam didn’t take his doctor’s advice.|Nam wishes he had taken his doctor’s advice.|Ước quá khứ: didn’t take → had taken.',
+'I’m sorry I broke your favorite vase.|I wish I hadn’t broken your favorite vase.|Bỏ I’m sorry; broke → hadn’t broken.',
+'They missed the last train to Hue.|They wish they hadn’t missed the last train to Hue.|Ước quá khứ: missed → hadn’t missed.',
+'Hoa didn’t apply for that scholarship last year.|Hoa wishes she had applied for that scholarship last year.|Ước quá khứ: didn’t apply → had applied.',
+'I ate too much fast food at the party last night.|I wish I hadn’t eaten so much fast food at the party last night.//I wish I hadn’t eaten too much fast food at the party last night.|Ước quá khứ: ate → hadn’t eaten.',
+'It’s a pity that we didn’t visit Da Lat during our summer holiday.|We wish we had visited Da Lat during our summer holiday.|Bỏ It’s a pity; didn’t visit → had visited.',
+'Minh lost his wallet on the bus this morning.|Minh wishes he hadn’t lost his wallet on the bus this morning.|Ước quá khứ: lost → hadn’t lost.',
+'I regret not telling her the truth earlier.|I wish I had told her the truth earlier.|regret not V-ing → had + V3.',
+'She wasn’t careful when crossing the street.|She wishes she had been careful when crossing the street.|Ước quá khứ: wasn’t → had been.',
+'My neighbor plays loud music every night, and it annoys me.|I wish my neighbor wouldn’t play loud music every night.|Phàn nàn hành vi (khác chủ ngữ): wouldn’t play.',
+'It keeps raining and won’t stop.|I wish it would stop raining.|Mong thời tiết thay đổi: would stop.',
+'My brother always leaves his dirty clothes on the floor.|I wish my brother wouldn’t leave his dirty clothes on the floor.|Phàn nàn thói quen xấu: wouldn’t leave.',
+'She won’t reply to my messages.|I wish she would reply to my messages.|Ước tương lai: won’t reply → would reply.',
+'Please stop interrupting me while I’m speaking!|I wish you would stop interrupting me while I’m speaking.//I wish you wouldn’t interrupt me while I’m speaking.|Phàn nàn hành động trực tiếp: would stop / wouldn’t V.',
+'Tomorrow is a workday, so I won’t be able to go hiking with you.|I wish I could go hiking with you tomorrow.|Cùng chủ ngữ (I – I) nên dùng could, không dùng would.',
+'The bus is taking so long to arrive.|We wish the bus would arrive soon.|Mong sự việc sớm xảy ra: would arrive.',
+'Tom constantly checks his phone during dinner.|His parents wish Tom wouldn’t constantly check his phone during dinner.//His parents wish he wouldn’t constantly check his phone during dinner.|Phàn nàn thói quen: wouldn’t check.|3',
+'People throw a lot of plastic waste into the river.|I wish people wouldn’t throw plastic waste into the river.|Mong hành vi cộng đồng thay đổi: wouldn’t throw.',
+'My friend promised to visit me next week, but he won’t come.|I wish my friend would come to visit me next week.//I wish he would come to visit me next week.|Ước tương lai: won’t come → would come.',
+'I’m sorry that I don’t know the answer to your question.|If only I knew the answer to your question.|If only (hiện tại): don’t know → knew.',
+'What a pity! I didn’t meet him before he moved abroad.|If only I had met him before he moved abroad.|If only (quá khứ): didn’t meet → had met.',
+'She regrets not learning English when she was younger.|She wishes she had learned English when she was younger.//She wishes she had learnt English when she was younger.|regret not V-ing → had learned / learnt.',
+'I can’t afford to travel to Japan this year.|If only I could afford to travel to Japan this year.|If only (hiện tại): can’t afford → could afford.',
+'It’s a shame that you didn’t tell me about the meeting earlier.|I wish you had told me about the meeting earlier.|Bỏ It’s a shame; didn’t tell → had told.',
+'He isn’t here to help us solve this problem now.|We wish he were here to help us solve this problem now.|Ước hiện tại: isn’t → were.',
+'My sister keeps borrowing my jackets without asking.|I wish my sister wouldn’t keep borrowing my jackets without asking.//I wish my sister wouldn’t borrow my jackets without asking.|Phàn nàn thói quen khó chịu: wouldn’t (keep) V.',
+'I regret buying these uncomfortable shoes yesterday.|If only I hadn’t bought these uncomfortable shoes yesterday.|If only + regret V-ing → hadn’t bought.',
+'You didn’t warn me about the traffic jam on that road.|I wish you had warned me about the traffic jam on that road.|Ước quá khứ: didn’t warn → had warned.',
+'What a pity that my laptop broke down right before the deadline!|If only my laptop hadn’t broken down right before the deadline!|Bỏ What a pity; broke down → hadn’t broken down.'
+].map((s,i)=>{const a=s.split('|');return{o:a[0],a:a[1].split('//'),e:a[2],n:+(a[3]||2),p:i<15?0:i<30?1:i<40?2:3}});
+
+/* sound */
+let AC;function tone(seq,type,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;seq.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*d);g.gain.exponentialRampToValueAtTime(.25,t+i*d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*d+d);o.connect(g);g.connect(AC.destination);o.start(t+i*d);o.stop(t+i*d+d+.05)})}catch(e){}}
+const good=()=>tone([523,659,784,1047],'sine',.11),bad=()=>tone([220,165],'sawtooth',.2);
+const $=s=>document.querySelector(s);
+const nm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bwill not\b/g,"won't").replace(/\bcannot\b/g,"can't").replace(/\b(do|does|did|would|could|had|have|has|is|are|was|were|should) not\b/g,"$1n't").replace(/\bi am\b/g,"i'm").replace(/\bwhile i'm\b/g,"while i'm").replace(/\s+/g,' ');
+
+/* quiz */
+(function(){const el=$('#q');let i=0,s=0;(function show(){
+if(i>=R.length){const r=s/R.length;el.innerHTML=`<div class="done"><div class="sc">${s}/${R.length}</div><p>${r>=.8?'Xuất sắc! Điều ước của bạn đã bay lên 🏮':r>=.5?'Khá tốt, cố thêm nhé!':'Ôn lại công thức rồi thử lại nhé!'}</p><button class="btn pri">Làm lại</button></div>`;el.querySelector('button').onclick=()=>{i=0;s=0;show()};if(r>=.5)good();return}
+const it=R[i],pt=PT[it.p],stem=it.a[0].split(' ').slice(0,it.n).join(' ')+' ',last=i+1<R.length?'Câu tiếp ➜':'Xem kết quả';
+el.innerHTML=`<div class="prog"><i style="width:${i/R.length*100}%"></i></div><div class="meta"><span>Câu ${i+1}/${R.length}</span><span>Điểm: ${s}</span></div><span class="tag">${pt.n}</span><p class="note">Công thức: ${pt.h}</p><div class="qq">Viết lại: <b>${it.o}</b></div><input class="inp" value="${stem}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn pri" id="ck">Kiểm tra</button><button class="btn" id="sh">Xem đáp án</button></div><div id="ex"></div>`;
+const inp=el.querySelector('input'),ex=el.querySelector('#ex');let fin=false;inp.focus({preventScroll:true});inp.setSelectionRange(stem.length,stem.length);
+const fn=ok=>{if(fin)return;fin=true;inp.disabled=true;inp.classList.add(ok?'ok':'no');ok?(s++,good()):bad();
+ex.innerHTML=`<div class="exp ${ok?'ok':'no'}">${ok?'✅ Chính xác!':'💡 Chưa khớp đáp án trong file.'} Đáp án: <b>${it.a[0]}</b>${it.a.length>1?'<br>Cách viết khác cũng đúng: '+it.a.slice(1).join(' / '):''}<br><b>Ghi chú ngữ pháp:</b> ${it.e}<br><small>${pt.e}</small></div><button class="btn pri" id="nx">${last}</button>`;ex.querySelector('#nx').onclick=()=>{i++;show()}};
+const chk=()=>{if(inp.value.trim().split(' ').length<=it.n)return;fn(it.a.some(a=>nm(a)==nm(inp.value)))};
+el.querySelector('#ck').onclick=chk;el.querySelector('#sh').onclick=()=>fn(false);inp.onkeydown=e=>{if(e.key=='Enter')chk()}})()})();
+
+/* scroll fx */
+const secs=[...document.querySelectorAll('.sec')],names=['Mở đầu','Wish là gì','Công thức','4 bước','5 lưu ý','Mở rộng','50 bài tập'];
+$('#dots').innerHTML=secs.map((s,i)=>`<button title="${names[i]}" aria-label="${names[i]}" onclick="jump(${i})"></button>`).join('');
+function jump(i){secs[i].scrollIntoView({behavior:'smooth'})}
+function onScroll(){const h=document.documentElement;$('#bar').style.width=scrollY/(h.scrollHeight-innerHeight||1)*100+'%';let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)c=i});document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i==c))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.05});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+[[70,'left:6%;top:16%',0],[92,'right:8%;top:8%',-2],[120,'left:52%;top:58%',-4],[170,'right:-20px;bottom:4%',-6],[56,'left:-10px;top:62%',-3]].forEach(l=>{const d=document.createElement('div');d.className='ln';d.style.cssText=`--w:${l[0]}px;${l[1]};animation-delay:${l[2]}s`;$('#bg').appendChild(d)});
+for(let i=0;i<14;i++){const p=document.createElement('span');p.className='pt';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${12+Math.random()*12}s;animation-delay:${-Math.random()*20}s;transform:scale(${.7+Math.random()*.8})`;$('#bg').appendChild(p)}
+for(let i=0;i<12;i++){const s=document.createElement('span');s.className='sp';s.textContent='✦';s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*94}%;font-size:${9+Math.random()*16}px;animation-delay:${-Math.random()*4}s`;$('#bg').appendChild(s)}
+</script>
+</body>
+</html>
